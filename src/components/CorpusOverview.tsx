@@ -9,7 +9,7 @@ const statusLabel: Record<CorpusNote['status'], string> = {
 export default function CorpusOverview({ notes, error }: { notes: CorpusNote[]; error: string | null }) {
   return (
     <section className="corpus-overview" aria-labelledby="corpus-heading">
-      <div className="corpus-header"><div><p className="eyebrow">CORPUS OVERVIEW</p><h2 id="corpus-heading">Indexed notes</h2></div><p className="corpus-count">{notes.length} files</p></div>
+      <div className="corpus-header"><div><p className="section-kicker">CORPUS OVERVIEW</p><h2 id="corpus-heading">Indexed notes</h2></div><p className="corpus-count">{notes.length} {notes.length === 1 ? 'file' : 'files'}</p></div>
       {error ? <p className="error-copy" role="alert">{error}</p> : notes.length === 0 ? <p className="corpus-empty">No Markdown notes are indexed in this corpus. Add a Markdown or text source to begin.</p> : (
         <ul className="corpus-list">
           {notes.map((note) => <li className="corpus-note" key={note.path}>
